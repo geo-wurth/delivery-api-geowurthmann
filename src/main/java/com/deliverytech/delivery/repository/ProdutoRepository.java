@@ -1,7 +1,6 @@
 package com.deliverytech.delivery.repository;
 
 import com.deliverytech.delivery.entity.Produto;
-import com.deliverytech.delivery.entity.Restaurante;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -13,9 +12,7 @@ import java.util.List;
 
 @Repository
 public interface ProdutoRepository extends JpaRepository<Produto, Long> {
-    // Buscar produtos por restaurante e disponíveis
-    List<Produto> findByRestauranteAndDisponivelTrue(Restaurante restaurante);
-
+    
     // Buscar produtos por restaurante ID e disponíveis
     List<Produto> findByRestauranteIdAndDisponivelTrue(Long restauranteId);
 
@@ -53,14 +50,9 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 
     // Buscar produtos por preço efetivo (considerando promoção) menor
     @Query("SELECT p FROM Produto p WHERE p.ativo = true AND p.disponivel = true AND " +
-           "(p.promocao = false OR (p.promocao = true AND p.precoPromocional <= :precoMax)) AND " +
-           "(p.promocao = true OR (p.promocao = false AND p.preco <= :precoMax))")
+           "((p.promocao = false AND p.preco <= :precoMax) OR " +
+           "(p.promocao = true AND p.precoPromocional <= :precoMax))")
     List<Produto> findByPrecoEfetivoLessThanEqual(@Param("precoMax") BigDecimal precoMax);
-
-    // Query customizada - Buscar produtos mais vendidos
-    @Query("SELECT p FROM Produto p JOIN p.itensPedido ip " +
-            "GROUP BY p ORDER BY COUNT(ip) DESC")
-    List<Produto> findProdutosMaisVendidos();
 
     // Buscar produtos por restaurante e categoria
     @Query("SELECT p FROM Produto p WHERE p.restaurante.id = :restauranteId " +

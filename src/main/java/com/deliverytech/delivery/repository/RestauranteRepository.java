@@ -11,11 +11,10 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-
 @Repository
 public interface RestauranteRepository extends JpaRepository<Restaurante, Long> {
     
-    // Buscar por nome
+    // Buscar por nome exato
     Optional<Restaurante> findByNome(String nome);
     
     // Buscar restaurantes ativos
@@ -30,8 +29,8 @@ public interface RestauranteRepository extends JpaRepository<Restaurante, Long> 
     // Buscar por avaliação mínima
     List<Restaurante> findByAvaliacaoGreaterThanEqualAndAtivoTrue(BigDecimal avaliacao);
 
-    // Ordenar por avaliação (descendente)
-    List<Restaurante> findByAAtivoTrueOrderByAvaliacaoDesc();
+    // Ordenar por avaliação (descendente) - CORRIGIDO
+    List<Restaurante> findByAtivoTrueOrderByAvaliacaoDesc();
 
     // Buscar por categoria e ativos
     List<Restaurante> findByCategoriaAndAtivoTrue(String categoria);

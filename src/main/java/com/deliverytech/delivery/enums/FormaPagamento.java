@@ -5,5 +5,6 @@ public enum FormaPagamento {
     CARTAO_CREDITO,
     CARTAO_DEBITO,
     PIX,
-    VALE_REFEICAO
+    VALE_REFEICAO,
+    VALE_ALIMENTACAO
 }

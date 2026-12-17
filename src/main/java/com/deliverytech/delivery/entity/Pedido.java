@@ -105,7 +105,7 @@ public class Pedido {
     public String getNumeroPedido() {
         return numeroPedido;
     }
-    
+
     public void setNumeroPedido(String numeroPedido) {
         this.numeroPedido = numeroPedido;
     }

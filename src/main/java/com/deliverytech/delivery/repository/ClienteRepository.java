@@ -32,9 +32,9 @@ public interface ClienteRepository extends JpaRepository<Cliente, Long> {
     @Query("SELECT DISTINCT c FROM Cliente c JOIN c.pedidos p WHERE c.ativo = true")
     List<Cliente> findClientesComPedidos();
 
-    // Query nativa - clientes por cidade
-    @Query(value = "SELECT * FROM clientes WHERE endereco LIKE %:cidade% AND ativo = true",
-    nativeQuery = true)
+    // Query nativa - clientes por cidade (busca no endereço)
+    @Query(value = "SELECT * FROM clientes WHERE endereco LIKE CONCAT('%', :cidade, '%') AND ativo = true", 
+           nativeQuery = true)
     List<Cliente> findByCidade(@Param("cidade") String cidade);
 
     // Contar clientes ativos
